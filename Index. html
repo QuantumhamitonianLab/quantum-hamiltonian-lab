@@ -1,11 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Quantum Hamiltonian Lab</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum & Hamiltonian Lab</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 45px 15px;
+  background: #102b49;
+}
+
+h1 {
+  color: #38d9ff;
+  font-size: 30px;
+}
+
+header p {
+  color: #c6d9ec;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.section {
+  background: #10243b;
+  margin: 20px 0;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #245477;
+}
+
+h2 {
+  color: #38d9ff;
+}
+
+button {
+  background: #087fa5;
+  color: white;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0aaed4;
+}
+
+footer {
+  padding: 25px;
+  color: #a9bfd2;
+}
+</style>
 </head>
-<body style="background:#071426;color:white;text-align:center;font-family:Arial;padding:50px;">
-<h1 style="color:#38d9ff;">Quantum & Hamiltonian Lab</h1>
-<h2>Website is working!</h2>
-<p>Welcome to our Quantum Physics Platform.</p>
+
+<body>
+
+<header>
+<h1>Quantum & Hamiltonian Lab</h1>
+<p>Exploring the Mathematical Foundations of Quantum Physics</p>
+</header>
+
+<main>
+
+<div class="section">
+<h2>Welcome to Quantum Physics Platform</h2>
+<p>
+A scientific platform for studying, analysing and solving
+advanced problems in quantum physics.
+</p>
+</div>
+
+<div class="section">
+<h2>Quantum Hamiltonian Solver</h2>
+<p>Study Hamiltonian operators and quantum mechanical systems.</p>
+<button onclick="alert('Hamiltonian Solver module coming soon!')">
+Open Hamiltonian Solver
+</button>
+</div>
+
+<div class="section">
+<h2>Analytical and Numerical Methods</h2>
+<p>Explore mathematical approaches to solving quantum systems.</p>
+<button onclick="alert('Analytical and Numerical module coming soon!')">
+Explore Methods
+</button>
+</div>
+
+<div class="section">
+<h2>Quantum Field Theory</h2>
+<p>Explore fields, particles, operators and quantum interactions.</p>
+<button onclick="alert('Quantum Field Theory module coming soon!')">
+Explore QFT
+</button>
+</div>
+
+<div class="section">
+<h2>Feynman Path Integrals</h2>
+<p>Explore the path integral formulation of quantum mechanics.</p>
+<button onclick="alert('Path Integral module coming soon!')">
+Explore Path Integrals
+</button>
+</div>
+
+</main>
+
+<footer>
+<p>Quantum & Hamiltonian Lab | Scientific Research Platform</p>
+</footer>
+
 </body>
 </html>
