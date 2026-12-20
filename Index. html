@@ -1,1 +1,122 @@
-HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum & Hamiltonian Lab</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 40px 15px;
+    background: #102b4c;
+}
+
+h1 {
+    color: #38d9ff;
+    font-size: 30px;
+}
+
+header p {
+    color: #d4e5f5;
+}
+
+main {
+    padding: 25px 15px;
+}
+
+.card {
+    background: #153453;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 12px;
+    max-width: 650px;
+}
+
+.card h2 {
+    color: #38d9ff;
+}
+
+button {
+    background: #00bce5;
+    color: #071426;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+footer {
+    padding: 20px;
+    color: #b5c5d8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Quantum & Hamiltonian Lab</h1>
+    <p>Advanced Mathematical and Theoretical Physics Solver</p>
+</header>
+
+<main>
+
+    <div class="card">
+        <h2>Welcome to Quantum & Hamiltonian Lab</h2>
+        <p>
+        Explore advanced solutions in mathematical physics,
+        quantum mechanics and theoretical physics.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Hamiltonian Mechanics</h2>
+        <p>
+        Analytical and numerical Hamiltonian problem solving.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Quantum Field Theory</h2>
+        <p>
+        Explore quantum fields and theoretical calculations.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Feynman Path Integrals</h2>
+        <p>
+        Explore path integral formulations in quantum physics.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Analytical Mathematics</h2>
+        <p>
+        Advanced mathematical analysis and equation solving.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <p>Quantum & Hamiltonian Lab</p>
+    <p>Research, Mathematics and Discovery</p>
+</footer>
+
+</body>
+</html>
