@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Hamiltonian Solver | Quantum & Hamiltonian Lab</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+h1 { color: #38d9ff; }
+input {
+  width: 65px;
+  padding: 10px;
+  margin: 5px;
+  font-size: 17px;
+  text-align: center;
+}
+button {
+  background: #087fa5;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-size: 16px;
+  margin-top: 15px;
+}
+.panel {
+  background: #102b49;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+.result { color: #38d9ff; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Quantum Hamiltonian Solver</h1>
+<p>Calculate eigenvalues and eigenvectors of a 2 × 2 quantum Hamiltonian.</p>
+
+<div class="panel">
+<h3>Enter Hamiltonian Matrix</h3>
+<p>H = [ a  b ]</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ b  d ]</p>
+
+<input id="a" type="number" value="2" step="any">
+<input id="b" type="number" value="1" step="any">
+<br>
+<input id="d" type="number" value="3" step="any">
+
+<br>
+<button onclick="solve()">Solve Hamiltonian</button>
+</div>
+
+<div class="panel" id="output">
+<h3>Results</h3>
+<p>Enter your matrix and press Solve Hamiltonian.</p>
+</div>
+
+<script>
+function solve() {
+  const a = Number(document.getElementById("a").value);
+  const b = Number(document.getElementById("b").value);
+  const d = Number(document.getElementById("d").value);
+
+  if (![a,b,d].every(Number.isFinite)) {
+    alert("Please enter valid numbers.");
+    return;
+  }
+
+  const trace = a + d;
+  const delta = Math.sqrt((a-d)**2 + 4*b*b);
+
+  const E1 = (trace-delta)/2;
+  const E2 = (trace+delta)/2;
+
+  function eigenvector(E) {
+    let x, y;
+    if (Math.abs(b) > 1e-12) {
+      x = b;
+      y = E-a;
+    } else if (Math.abs(a-E) < 1e-12) {
+      x = 1;
+      y = 0;
+    } else {
+      x = 0;
+      y = 1;
+    }
+    const norm = Math.hypot(x,y);
+    return [x/norm,y/norm];
+  }
+
+  const v1 = eigenvector(E1);
+  const v2 = eigenvector(E2);
+
+  document.getElementById("output").innerHTML = `
+    <h3>Quantum Results</h3>
+    <p>Eigenvalue 1: <span class="result">${E1.toFixed(8)}</span></p>
+    <p>Eigenvalue 2: <span class="result">${E2.toFixed(8)}</span></p>
+    <h3>Normalized Eigenvectors</h3>
+    <p>v1 = (${v1.map(x=>x.toFixed(6)).join(", ")})</p>
+    <p>v2 = (${v2.map(x=>x.toFixed(6)).join(", ")})</p>
+    <h3>Analytical Method</h3>
+    <p>Characteristic equation: det(H - E I) = 0</p>
+    <p>Eigenvalues: E = (a + d ± √((a-d)² + 4b²))/2</p>
+    <p>Trace: ${trace.toFixed(6)}</p>
+    <p>Determinant: ${(a*d-b*b).toFixed(6)}</p>
+    <p>Check: E1 + E2 = ${ (E1+E2).toFixed(6) }</p>
+    <p>Check: E1 × E2 = ${(E1*E2).toFixed(6)}</p>
+  `;
+}
+</script>
+</div>
+</body>
+</html>
 
