@@ -4,127 +4,193 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quantum & Hamiltonian Lab</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
   margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: #eef6ff;
+}
+header {
+  padding: 25px 15px;
+  text-align: center;
+  background: #102b49;
+  border-bottom: 2px solid #38d9ff;
+}
+header h1 { color: #38d9ff; margin-bottom: 8px; }
+nav { padding: 12px; text-align: center; }
+nav a {
+  color: #38d9ff;
+  text-decoration: none;
+  margin: 8px;
+  display: inline-block;
+}
+main { max-width: 850px; margin: auto; padding: 20px; }
+section {
+  background: #10243b;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 12px;
+  border: 1px solid #254767;
+}
+h2 { color: #38d9ff; }
+input {
+  width: 90px;
+  padding: 10px;
+  margin: 6px;
+  border-radius: 6px;
+  border: 1px solid #38d9ff;
   background: #071426;
   color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+  font-size: 16px;
 }
-
-header {
-  padding: 45px 15px;
-  background: #102b49;
-}
-
-h1 {
-  color: #38d9ff;
-  font-size: 30px;
-}
-
-header p {
-  color: #c6d9ec;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
-}
-
-.section {
-  background: #10243b;
-  margin: 20px 0;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #245477;
-}
-
-h2 {
-  color: #38d9ff;
-}
-
 button {
   background: #087fa5;
   color: white;
-  padding: 13px 22px;
   border: none;
+  padding: 12px 20px;
   border-radius: 7px;
   font-size: 16px;
   cursor: pointer;
 }
-
-button:hover {
-  background: #0aaed4;
+button:hover { background: #0aa6cf; }
+.result {
+  background: #071426;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
 }
-
 footer {
+  text-align: center;
   padding: 25px;
-  color: #a9bfd2;
+  color: #9bb4ca;
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>Quantum & Hamiltonian Lab</h1>
-<p>Exploring the Mathematical Foundations of Quantum Physics</p>
+<p>Advancing Analytical and Computational Physics</p>
 </header>
 
+<nav>
+<a href="#home">Home</a>
+<a href="#solver">Hamiltonian Solver</a>
+<a href="#research">Research</a>
+<a href="#contact">Contact</a>
+</nav>
+
 <main>
+<section id="home">
+<h2>Welcome to the Quantum & Hamiltonian Lab</h2>
+<p>An emerging scientific computing platform for students,
+lecturers, researchers and physicists.</p>
+<p>Explore analytical and computational approaches to
+advanced problems in theoretical physics.</p>
+</section>
 
-<div class="section">
-<h2>Welcome to Quantum Physics Platform</h2>
+<section id="solver">
+<h2>2 × 2 Hamiltonian Solver</h2>
+<p>Enter a real symmetric Hamiltonian matrix:</p>
 <p>
-A scientific platform for studying, analysing and solving
-advanced problems in quantum physics.
+H = [ a &nbsp; b ]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[ b &nbsp; d ]
 </p>
+
+<div>
+<label>a: <input type="number" id="a" value="2" step="any"></label>
+<label>b: <input type="number" id="b" value="1" step="any"></label>
+</div>
+<div>
+<label>d: <input type="number" id="d" value="3" step="any"></label>
 </div>
 
-<div class="section">
-<h2>Quantum Hamiltonian Solver</h2>
-<p>Study Hamiltonian operators and quantum mechanical systems.</p>
-<button onclick="alert('Hamiltonian Solver module coming soon!')">
-Open Hamiltonian Solver
-</button>
+<button onclick="solve()">Calculate Hamiltonian</button>
+<div class="result" id="result">
+Your analytical and computational results will appear here.
 </div>
+</section>
 
-<div class="section">
-<h2>Analytical and Numerical Methods</h2>
-<p>Explore mathematical approaches to solving quantum systems.</p>
-<button onclick="alert('Analytical and Numerical module coming soon!')">
-Explore Methods
-</button>
-</div>
+<section id="research">
+<h2>Advanced Research Areas</h2>
+<ul>
+<li>Quantum Mechanics</li>
+<li>Hamiltonian Mechanics</li>
+<li>Quantum Field Theory</li>
+<li>Feynman Path Integrals</li>
+<li>Computational Physics</li>
+<li>Analytical Mathematics</li>
+<li>Quantum Information and Computing</li>
+</ul>
+<p>More advanced analytical methods, numerical engines and
+scientific visualisations will be developed in subsequent stages.</p>
+</section>
 
-<div class="section">
-<h2>Quantum Field Theory</h2>
-<p>Explore fields, particles, operators and quantum interactions.</p>
-<button onclick="alert('Quantum Field Theory module coming soon!')">
-Explore QFT
-</button>
-</div>
-
-<div class="section">
-<h2>Feynman Path Integrals</h2>
-<p>Explore the path integral formulation of quantum mechanics.</p>
-<button onclick="alert('Path Integral module coming soon!')">
-Explore Path Integrals
-</button>
-</div>
-
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: nudokwentie@gmail.com</p>
+</section>
 </main>
 
 <footer>
-<p>Quantum & Hamiltonian Lab | Scientific Research Platform</p>
+Quantum & Hamiltonian Lab — Scientific Computing and Research
 </footer>
 
+<script>
+function solve() {
+  const a = Number(document.getElementById("a").value);
+  const b = Number(document.getElementById("b").value);
+  const d = Number(document.getElementById("d").value);
+  const result = document.getElementById("result");
+
+  if (![a,b,d].every(Number.isFinite)) {
+    result.textContent = "Please enter valid numbers.";
+    return;
+  }
+
+  const mean = (a+d)/2;
+  const delta = Math.sqrt(((a-d)/2)**2+b**2);
+  const e1 = mean-delta;
+  const e2 = mean+delta;
+
+  function eigenvector(e) {
+    let x, y;
+    if (Math.abs(b) > 1e-12) {
+      x = b;
+      y = e-a;
+    } else if (Math.abs(e-a) < 1e-12) {
+      x = 1; y = 0;
+    } else {
+      x = 0; y = 1;
+    }
+    const norm = Math.hypot(x,y);
+    return [x/norm,y/norm];
+  }
+
+  const v1 = eigenvector(e1);
+  const v2 = eigenvector(e2);
+
+  result.innerHTML = `
+  <h3>Analytical solution</h3>
+  <p>Step 1: Characteristic equation</p>
+  <p>det(H − E I) = 0</p>
+  <p>(a − E)(d − E) − b² = 0</p>
+  <p>Step 2: Eigenvalue formula</p>
+  <p>E± = (a + d)/2 ± √[((a − d)/2)² + b²]</p>
+  <p>Step 3: Substitute the matrix values</p>
+  <p>E₋ = ${e1.toFixed(8)}</p>
+  <p>E₊ = ${e2.toFixed(8)}</p>
+  <h3>Eigenvectors (normalised)</h3>
+  <p>For E₋: (${v1[0].toFixed(6)}, ${v1[1].toFixed(6)})</p>
+  <p>For E₊: (${v2[0].toFixed(6)}, ${v2[1].toFixed(6)})</p>
+  <p><strong>Numerical result:</strong> The eigenvalues above
+  were evaluated computationally from the analytical formula.</p>
+  `;
+}
+</script>
 </body>
 </html>
