@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamiltonian Mechanics Solver | Quantum & Hamiltonian Lab</title>
+<style>
+body {
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  line-height: 1.6;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+h1, h2 { color: #38d9ff; }
+input, button {
+  padding: 12px;
+  margin: 6px 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+input { background: #fff; }
+button {
+  background: #087fa5;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+.result {
+  background: #102b49;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+a { color: #38d9ff; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Hamiltonian Mechanics Solver</h1>
+<p>Analytical and numerical Hamiltonian computation.</p>
+
+<div class="result">
+<h2>Harmonic Oscillator</h2>
+<p>Hamiltonian:</p>
+<p>H(q,p) = p²/(2m) + kq²/2</p>
+
+<label>Mass (m)</label>
+<input id="mass" type="number" value="1" step="any">
+
+<label>Spring constant (k)</label>
+<input id="spring" type="number" value="1" step="any">
+
+<label>Initial position (q)</label>
+<input id="position" type="number" value="1" step="any">
+
+<label>Initial momentum (p)</label>
+<input id="momentum" type="number" value="0" step="any">
+
+<button onclick="solve()">Solve Hamiltonian</button>
+
+<div id="output"></div>
+</div>
+
+<p><a href="index.html">Return to homepage</a></p>
+</div>
+
+<script>
+function solve() {
+ const m = Number(document.getElementById("mass").value);
+ const k = Number(document.getElementById("spring").value);
+ const q = Number(document.getElementById("position").value);
+ const p = Number(document.getElementById("momentum").value);
+
+ const out = document.getElementById("output");
+
+ if (![m,k,q,p].every(Number.isFinite) || m <= 0 || k <= 0) {
+   out.innerHTML = "<p>Please enter valid numbers. Mass and spring constant must be positive.</p>";
+   return;
+ }
+
+ const energy = p*p/(2*m) + k*q*q/2;
+ const dq = p/m;
+ const dp = -k*q;
+ const frequency = Math.sqrt(k/m);
+
+ out.innerHTML = `
+ <h2>Computed Results</h2>
+ <p>Hamiltonian H = ${energy.toFixed(6)}</p>
+ <p>Hamilton's first equation:</p>
+ <p>dq/dt = ∂H/∂p = ${dq.toFixed(6)}</p>
+ <p>Hamilton's second equation:</p>
+ <p>dp/dt = -∂H/∂q = ${dp.toFixed(6)}</p>
+ <p>Angular frequency = ${frequency.toFixed(6)}</p>
+ <p>Energy is conserved for this ideal oscillator.</p>
+ `;
+}
+</script>
+</body>
+</html>
