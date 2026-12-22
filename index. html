@@ -192,5 +192,19 @@ function solve() {
   `;
 }
 </script>
+
+<section style="text-align:center; padding:30px;">
+  <h2>Quantum Hamiltonian Solver</h2>
+  <p>Perform analytical and numerical Hamiltonian calculations.</p>
+  <a href="quantum-solver.html"
+     style="display:inline-block;
+     background:#087fa5;
+     color:white;
+     padding:15px 25px;
+     text-decoration:none;
+     border-radius:8px;">
+     Open Quantum Hamiltonian Solver
+  </a>
+</section>
 </body>
 </html>
